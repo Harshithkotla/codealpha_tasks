@@ -1,0 +1,200 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+
+    background:
+    radial-gradient(circle at top left,#3d3d3d 0%,#121212 40%,#000 100%);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.calculator{
+
+    width:100vw;
+    height:100vh;
+
+    padding:20px;
+
+    display:flex;
+    flex-direction:column;
+
+    backdrop-filter:blur(30px);
+}
+
+.display{
+
+    flex:1;
+
+    display:flex;
+    justify-content:flex-end;
+    align-items:flex-end;
+
+    padding-bottom:30px;
+}
+
+#screen{
+
+    width:100%;
+
+    background:transparent;
+    border:none;
+    outline:none;
+
+    color:white;
+
+    text-align:right;
+
+    font-weight:300;
+
+    font-size:clamp(4rem,10vw,8rem);
+
+    letter-spacing:2px;
+}
+
+.buttons{
+
+    flex:2;
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    grid-template-rows:repeat(5,1fr);
+
+    gap:15px;
+}
+
+button{
+
+    width:100%;
+    height:100%;
+
+    border:none;
+
+    border-radius:32px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    color:white;
+
+    font-size:clamp(1.7rem,3vw,2.7rem);
+
+    cursor:pointer;
+
+    box-shadow:
+    inset 0 1px 1px rgba(255,255,255,0.12),
+    0 8px 25px rgba(0,0,0,0.35);
+
+    transition:
+    transform .15s ease,
+    background .2s ease,
+    box-shadow .2s ease;
+}
+
+button:hover{
+
+    background:rgba(255,255,255,0.12);
+
+    box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.15),
+    0 12px 30px rgba(0,0,0,.4);
+}
+
+button:active{
+
+    transform:scale(.94);
+
+    background:rgba(255,255,255,0.06);
+}
+
+.operator{
+
+    color:#ff9f0a;
+
+    font-weight:500;
+}
+
+.equal{
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(255,170,40,.95),
+        rgba(255,140,0,.95)
+    );
+
+    color:white;
+
+    border:none;
+
+    box-shadow:
+    0 8px 25px rgba(255,149,0,.45),
+    inset 0 1px 1px rgba(255,255,255,.25);
+}
+
+.equal:hover{
+
+    background:
+    linear-gradient(
+        135deg,
+        #ffb340,
+        #ff9500
+    );
+}
+
+.equal:active{
+
+    transform:scale(.94);
+}
+
+@media(max-width:768px){
+
+    .calculator{
+        padding:15px;
+    }
+
+    .buttons{
+        gap:12px;
+    }
+
+    button{
+        border-radius:28px;
+    }
+}
+
+@media(max-width:480px){
+
+    .calculator{
+        padding:10px;
+    }
+
+    .buttons{
+        gap:10px;
+    }
+
+    button{
+        border-radius:24px;
+    }
+
+    #screen{
+        font-size:clamp(3rem,15vw,5rem);
+    }
+}
